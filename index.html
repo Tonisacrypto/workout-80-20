@@ -2,38 +2,40 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#F4F6FB">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Polarized 80/20 · 7 Patterns & Galaxy Watch 7 Lab</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
   :root {
-    --bg: #0e0e0f;
-    --surface: #161618;
-    --surface2: #1e1e21;
-    --surface3: #27272b;
-    --border: rgba(255,255,255,0.08);
-    --text: #f0ede8;
-    --muted: #8a8885;
-    --accent: #e8d5b0;
+    --bg: #F4F6FB;
+    --surface: #FFFFFF;
+    --surface2: #F1F4F9;
+    --surface3: #DDE3EC;
+    --border: rgba(15,23,42,0.08);
+    --text: #0F172A;
+    --muted: #667085;
+    --accent: #3B5BFD;
     
     /* Polarized Zones */
-    --zone1: #4ade80;
-    --zone2: #facc15;
-    --zone3: #f87171;
+    --zone1: #16A34A;
+    --zone2: #CA8A04;
+    --zone3: #E5484D;
 
     /* 7 Movement Patterns */
-    --squat: #c8a96e;
-    --hinge: #8fb8a4;
-    --lunge: #b89ec8;
-    --push-h: #e8927a;
-    --push-v: #7aaed4;
-    --pull-v: #7ac4a8;
-    --pull-h: #a8c47a;
-    --rot: #d4a87a;
-    --antirot: #c4b87a;
-    --carry: #e87a9a;
-    --cardio: #7a9ae8;
+    --squat: #B7791F;
+    --hinge: #2F8F6B;
+    --lunge: #8B5CF6;
+    --push-h: #E8590C;
+    --push-v: #2B7FD1;
+    --pull-v: #0E9F8E;
+    --pull-h: #6BA512;
+    --rot: #C2410C;
+    --antirot: #A16207;
+    --carry: #DB2777;
+    --cardio: #4F6BED;
   }
 
   * {
@@ -81,7 +83,7 @@
   .main-tab-btn.active {
     color: var(--accent);
     border-bottom-color: var(--accent);
-    background: rgba(232, 213, 176, 0.07);
+    background: rgba(59,91,253,0.07);
   }
   .mob-nav-btn {
     transition: all 0.18s ease;
@@ -89,7 +91,7 @@
   }
   .mob-nav-btn.active {
     color: var(--accent);
-    background: rgba(232, 213, 176, 0.08);
+    background: rgba(59,91,253,0.08);
   }
 
   /* Workout Day Selector */
@@ -112,7 +114,7 @@
   }
   .day-btn.active {
     background: var(--surface2);
-    border-color: rgba(232, 213, 176, 0.35);
+    border-color: rgba(59,91,253,0.35);
   }
   .day-btn.active::after {
     opacity: 1;
@@ -137,7 +139,7 @@
   /* Mobile-safe Inputs (16px font prevents iOS/Android zoom on focus) */
   .input-dark {
     background: var(--bg);
-    border: 1px solid rgba(255,255,255,0.14);
+    border: 1px solid rgba(15,23,42,0.14);
     color: var(--text);
     font-family: 'DM Mono', monospace;
     font-size: 16px;
@@ -162,8 +164,8 @@
     font-family: 'Bebas Neue', sans-serif;
     font-size: 20px;
     background: var(--surface2);
-    border: 1px solid rgba(255,255,255,0.18);
-    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.5);
+    border: 1px solid rgba(15,23,42,0.18);
+    box-shadow: inset 0 -2px 0 rgba(15,23,42,0.16);
   }
 
   @keyframes fadeIn {
@@ -181,6 +183,110 @@
   .pulse-red {
     animation: pulseGlow 1.8s infinite;
   }
+
+  /* ============ MOBILE UX OVERRIDES ============ */
+  :root { --sb: env(safe-area-inset-bottom, 0px); --st: env(safe-area-inset-top, 0px); }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-size: 15px; padding-top: var(--st); padding-bottom: calc(158px + var(--sb)); }
+  button { touch-action: manipulation; }
+  .card-dark, .card-dark-2, .ex-item { border-radius: 14px; }
+  .card-dark { box-shadow: inset 0 1px 0 rgba(15,23,42,.04); }
+
+  /* Chữ nhỏ quá khó đọc trên điện thoại -> nâng sàn cỡ chữ */
+  .text-\[8px\], .text-\[9px\] { font-size: 11px !important; }
+  .text-\[10px\] { font-size: 11.5px !important; }
+  .text-\[11px\] { font-size: 12.5px !important; }
+  .text-xs { font-size: 13px !important; line-height: 1.55; }
+  header button, main button { min-height: 40px; }
+  .ex-item.completed .ex-title { opacity: .5; text-decoration: line-through; }
+  .ex-item input[type=checkbox] { width: 24px !important; height: 24px !important; margin-top: 0 !important; }
+
+  /* Thanh nav dưới */
+  .bottom-nav { height: calc(64px + var(--sb)) !important; padding-bottom: var(--sb); }
+  .bottom-nav .mob-nav-btn { position: relative; gap: 2px; background: transparent; }
+  .bottom-nav .mob-nav-btn .ico { font-size: 20px; line-height: 1; filter: grayscale(1) opacity(.7); }
+  .bottom-nav .mob-nav-btn .lbl { font-family: 'DM Sans', sans-serif; font-size: 11.5px; font-weight: 600; }
+  .bottom-nav .mob-nav-btn.active { background: transparent; }
+  .bottom-nav .mob-nav-btn.active .ico { filter: none; }
+  .bottom-nav .mob-nav-btn.active::before { content: ''; position: absolute; top: 0; left: 28%; right: 28%; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
+
+  /* Thanh đồng hồ nghỉ */
+  .rest-bar { bottom: calc(64px + var(--sb)) !important; }
+  .rest-bar button { min-height: 38px; padding: 6px 12px !important; font-size: 12.5px !important; border-radius: 10px; }
+  .rest-bar #timerDisplay { font-size: 2.1rem; width: 4.5rem; }
+  @media (min-width: 768px) { .rest-bar { bottom: 0 !important; } body { padding-bottom: 110px; } }
+
+  #toastBox { top: calc(12px + var(--st)) !important; }
+
+  @media (max-width: 639px) {
+    h2.font-bebas { font-size: 1.45rem !important; line-height: 1.12; }
+    h3.font-bebas { font-size: 1.3rem !important; }
+
+    /* Chọn ngày tập: dải vuốt ngang, dính trên cùng */
+    #daySelectorGrid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px;
+      position: sticky; top: var(--st); z-index: 30; margin: 0 -12px; padding: 8px 12px;
+      background: linear-gradient(var(--bg) 85%, transparent); scrollbar-width: none; }
+    #daySelectorGrid::-webkit-scrollbar { display: none; }
+    #daySelectorGrid .day-btn { flex: 0 0 122px; scroll-snap-align: center; padding: 10px 6px; border-radius: 12px; }
+
+    /* Ô nhập kg / reps / RPE + nút Lưu */
+    .ex-log { flex-direction: column; align-items: stretch !important; }
+    .ex-log > div:first-child { display: grid !important; grid-template-columns: 1fr auto 1fr; gap: 8px !important; align-items: center; }
+    .ex-log > div:first-child > div { min-width: 0; padding: 6px 8px; justify-content: center; }
+    .ex-log input { width: 100% !important; font-size: 19px !important; min-height: 32px; }
+    .ex-log select { grid-column: 1 / -1; min-height: 44px; font-size: 16px !important; border-radius: 10px; }
+    .ex-log > button { width: 100%; min-height: 48px; font-size: 13.5px !important; border-radius: 12px; }
+
+    /* Bảng máy chạy -> thẻ dọc */
+    #treadmillPresetContent table, #treadmillPresetContent tbody { display: block; }
+    #treadmillPresetContent thead { display: none; }
+    #treadmillPresetContent tr { display: block; margin-bottom: 10px; padding: 10px 12px; border: 1px solid var(--border) !important; border-radius: 12px; background: var(--surface); }
+    #treadmillPresetContent td { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0 !important; border: 0; text-align: right; }
+    #treadmillPresetContent td::before { content: attr(data-l); font-family: 'DM Mono', monospace; font-size: 11px; text-transform: uppercase; color: var(--muted); text-align: left; flex-shrink: 0; }
+    #treadmillPresetContent td:first-child { display: block; text-align: left; font-size: 15px; color: var(--accent); padding-bottom: 6px !important; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+    #treadmillPresetContent td:first-child::before { display: none; }
+  }
+
+  /* ============ LIGHT THEME (Strava / Oura / Apple Fitness inspired) ============ */
+  body { color: #0F172A; background:
+    radial-gradient(900px 420px at 90% -8%, rgba(59,91,253,.10), transparent 60%),
+    radial-gradient(700px 380px at -10% 4%, rgba(22,163,74,.07), transparent 55%), #F4F6FB;
+    background-attachment: fixed; }
+  .text-on-accent { color: #fff !important; }
+  .border-white\/5, .border-white\/10, .border-white\/15 { border-color: rgba(15,23,42,.09) !important; }
+  .bg-white\/5 { background-color: rgba(15,23,42,.05) !important; }
+  .hover\:bg-white\/10:hover, .hover\:bg-white\/15:hover { background-color: rgba(15,23,42,.09) !important; }
+  .text-white, .hover\:text-white:hover { color: #0F172A !important; }
+  .bg-rose-500.text-white, .bg-rose-500 .text-white { color: #fff !important; }
+  .text-emerald-400, .text-emerald-300 { color: #059669 !important; }
+  .text-rose-400, .text-rose-300, .text-rose-500 { color: #E11D48 !important; }
+  .text-amber-400, .text-amber-300 { color: #B45309 !important; }
+  .text-sky-300 { color: #0369A1 !important; }
+  .bg-emerald-500\/10, .bg-emerald-500\/15 { background-color: rgba(16,185,129,.12) !important; }
+  .bg-rose-500\/10, .bg-rose-500\/15, .bg-rose-500\/20 { background-color: rgba(244,63,94,.10) !important; }
+  .bg-amber-500\/15 { background-color: rgba(245,158,11,.15) !important; }
+  .bg-sky-500\/15 { background-color: rgba(14,165,233,.12) !important; }
+  .bg-zinc-600 { background-color: #CBD5E1 !important; }
+
+  .card-dark, .card-dark-2, .ex-item, .day-btn { border: 1px solid rgba(15,23,42,.06); border-radius: 20px;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 28px -12px rgba(16,24,40,.12); }
+  .card-dark-2 { background: #fff; }
+  .card-dark-2 .card-dark-2, .ex-item .card-dark-2 { background: #F1F4F9; box-shadow: none; }
+  .ex-item { border-radius: 18px; }
+  .ex-item.compound { background: #fff; border-left: 4px solid var(--da, var(--accent)); }
+  .ex-item.completed { background: #F0FDF4; border-color: rgba(22,163,74,.28); }
+  .day-btn { border-radius: 16px; }
+  .day-btn.active { background: #fff; border-color: var(--accent); box-shadow: 0 8px 20px -8px rgba(59,91,253,.45); }
+  .input-dark { background: #F4F6FB; border: 1px solid rgba(15,23,42,.12); }
+  .input-dark:focus { box-shadow: 0 0 0 3px rgba(59,91,253,.18); }
+  .incline-key { background: #fff; border-color: rgba(15,23,42,.14); box-shadow: inset 0 -2px 0 rgba(15,23,42,.10); }
+  .main-tab-btn.active { background: rgba(59,91,253,.10); }
+
+  .bottom-nav, .rest-bar { background: rgba(255,255,255,.9) !important; border-top: 1px solid rgba(15,23,42,.07) !important;
+    box-shadow: 0 -10px 30px -14px rgba(16,24,40,.22); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .bottom-nav .mob-nav-btn.active .lbl { color: var(--accent); }
+  #toastBox { background: #0F172A !important; color: #fff !important; border-color: transparent !important; border-radius: 14px !important; }
+  ::-webkit-scrollbar-thumb { background: #CBD5E1; }
 </style>
 </head>
 <body>
@@ -191,23 +297,23 @@
     <div class="flex items-center justify-between">
       <div>
         <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-          <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#8a8885]">SEILER 80/20 · 7 PATTERNS</span>
+          <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#667085]">SEILER 80/20 · 7 PATTERNS</span>
           <span class="px-1.5 py-0.5 text-[9px] font-mono-dm rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">WATCH 7 READY</span>
-          <span id="saveStatusBadge" class="px-1.5 py-0.5 text-[9px] font-mono-dm rounded bg-white/5 text-[#e8d5b0]">✓ Đã lưu tự động</span>
+          <span id="saveStatusBadge" class="px-1.5 py-0.5 text-[9px] font-mono-dm rounded bg-white/5 text-[#3B5BFD]">✓ Đã lưu tự động</span>
         </div>
         <h1 class="font-bebas text-4xl sm:text-5xl leading-none tracking-wide">
-          CHAMPION <span class="text-[#e8d5b0]">HYBRID LAB</span>
+          CHAMPION <span class="text-[#3B5BFD]">HYBRID LAB</span>
         </h1>
       </div>
     </div>
 
     <!-- Quick Habits Bar -->
     <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
-      <button id="habitCreatine" onclick="toggleHabit('creatine')" class="px-2.5 py-1.5 rounded-md text-[11px] font-mono-dm border border-white/10 bg-[#161618] flex items-center gap-1.5 shrink-0 transition">
+      <button id="habitCreatine" onclick="toggleHabit('creatine')" class="px-2.5 py-1.5 rounded-md text-[11px] font-mono-dm border border-white/10 bg-[#FFFFFF] flex items-center gap-1.5 shrink-0 transition">
         <span id="dotCreatine" class="w-2 h-2 rounded-full bg-zinc-600"></span>
         <span>Nước ấm + Creatine</span>
       </button>
-      <button id="habitSteps" onclick="toggleHabit('steps')" class="px-2.5 py-1.5 rounded-md text-[11px] font-mono-dm border border-white/10 bg-[#161618] flex items-center gap-1.5 shrink-0 transition">
+      <button id="habitSteps" onclick="toggleHabit('steps')" class="px-2.5 py-1.5 rounded-md text-[11px] font-mono-dm border border-white/10 bg-[#FFFFFF] flex items-center gap-1.5 shrink-0 transition">
         <span id="dotSteps" class="w-2 h-2 rounded-full bg-zinc-600"></span>
         <span>10,000 Bước Z1</span>
       </button>
@@ -215,7 +321,7 @@
   </div>
 
   <!-- DESKTOP NAVIGATION TABS (Hidden on small mobile, shown from md up) -->
-  <nav class="hidden md:grid grid-cols-4 gap-1.5 mt-3 bg-[#161618] p-1 rounded-lg border border-white/10">
+  <nav class="hidden md:grid grid-cols-4 gap-1.5 mt-3 bg-[#FFFFFF] p-1 rounded-lg border border-white/10">
     <button onclick="switchMainTab('tab-workout', 0)" class="main-tab-btn active py-2.5 px-2 rounded-md text-center font-mono-dm text-xs uppercase tracking-wider">
       01. Lịch Tập & Mức Tạ
     </button>
@@ -245,12 +351,12 @@
         <span id="compactBadge" class="font-mono-dm text-[10px] uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
           SẴN SÀNG XANH
         </span>
-        <p id="compactSummaryText" class="text-xs text-[#f0ede8]">
+        <p id="compactSummaryText" class="text-xs text-[#0F172A]">
           Ngủ Min: <strong>47 bpm</strong> · Energy: <strong>82đ</strong> — Sẵn sàng tăng tạ hoặc chạy 4x4 Đỏ!
         </p>
       </div>
       <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
-        <button onclick="switchMainTab('tab-biometrics', 2)" class="px-2.5 py-1 rounded bg-white/5 border border-white/10 font-mono-dm text-[10px] text-[#e8d5b0] hover:bg-white/10">
+        <button onclick="switchMainTab('tab-biometrics', 2)" class="px-2.5 py-1 rounded bg-white/5 border border-white/10 font-mono-dm text-[10px] text-[#3B5BFD] hover:bg-white/10">
           Nhập Nhịp Tim Sáng →
         </button>
       </div>
@@ -259,16 +365,16 @@
     <!-- Mode Switcher: 6-Day Interleaved vs 3-4 Day -->
     <div class="card-dark p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
       <div>
-        <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#e8d5b0] block">LỊCH 6 BUỔI XEN KẼ (1 GYM : 1 HỒI PHỤC) + LƯU MỨC TẠ TỰ ĐỘNG</span>
-        <p class="text-xs text-[#8a8885]" id="scheduleModeDesc">
+        <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#3B5BFD] block">LỊCH 6 BUỔI XEN KẼ · TỰ LƯU MỨC TẠ</span>
+        <p class="text-xs text-[#667085]" id="scheduleModeDesc">
           Nhập <strong>Số kg</strong> & <strong>Số reps</strong> ở từng bài rồi bấm <strong>Lưu Set</strong> — App sẽ tự động tính toán mức tạ đề xuất cho tuần sau!
         </p>
       </div>
-      <div class="flex bg-[#0e0e0f] p-1 rounded-md border border-white/10 self-start sm:self-auto shrink-0">
-        <button id="mode6Btn" onclick="setScheduleMode(6)" class="px-2.5 py-1 rounded text-[11px] font-mono-dm bg-[#e8d5b0] text-[#0e0e0f] font-medium transition">
+      <div class="flex bg-[#F4F6FB] p-1 rounded-md border border-white/10 self-start sm:self-auto shrink-0">
+        <button id="mode6Btn" onclick="setScheduleMode(6)" class="px-2.5 py-1 rounded text-[11px] font-mono-dm bg-[#3B5BFD] text-on-accent font-medium transition">
           5–6 Buổi (Xen kẽ)
         </button>
-        <button id="mode4Btn" onclick="setScheduleMode(4)" class="px-2.5 py-1 rounded text-[11px] font-mono-dm text-[#8a8885] hover:text-white transition">
+        <button id="mode4Btn" onclick="setScheduleMode(4)" class="px-2.5 py-1 rounded text-[11px] font-mono-dm text-[#667085] hover:text-white transition">
           3–4 Buổi (Gọn)
         </button>
       </div>
@@ -277,42 +383,42 @@
     <!-- 6-Day Selector Grid (2 rows of 3 on mobile, 6 cols on desktop) -->
     <div id="daySelectorGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 sm:gap-2">
       <button onclick="selectWorkoutDay(1, this)" class="day-btn active py-2 px-1 text-center" style="--dc:var(--squat)">
-        <span class="font-mono-dm text-[9px] text-[#8a8885] block">THỨ 2</span>
-        <span class="font-bebas text-lg sm:text-xl block leading-tight text-[#f0ede8]">01 · GYM 1</span>
-        <span class="font-mono-dm text-[9px] text-[#e8d5b0] block">Squat · Pull</span>
+        <span class="font-mono-dm text-[9px] text-[#667085] block">THỨ 2</span>
+        <span class="font-bebas text-lg sm:text-xl block leading-tight text-[#0F172A]">01 · GYM 1</span>
+        <span class="font-mono-dm text-[9px] text-[#3B5BFD] block">Squat · Pull</span>
         <span class="inline-block mt-0.5 px-1 py-0.5 text-[8px] font-mono-dm rounded bg-emerald-500/15 text-emerald-400">+Dốc Mức 3</span>
       </button>
 
       <button onclick="selectWorkoutDay(2, this)" class="day-btn py-2 px-1 text-center" style="--dc:var(--zone1)">
-        <span class="font-mono-dm text-[9px] text-[#8a8885] block">THỨ 3</span>
+        <span class="font-mono-dm text-[9px] text-[#667085] block">THỨ 3</span>
         <span class="font-bebas text-lg sm:text-xl block leading-tight text-emerald-400">02 · HỒI PHỤC</span>
-        <span class="font-mono-dm text-[9px] text-[#8a8885] block">Dốc Mức 6</span>
+        <span class="font-mono-dm text-[9px] text-[#667085] block">Dốc Mức 6</span>
         <span class="inline-block mt-0.5 px-1 py-0.5 text-[8px] font-mono-dm rounded bg-emerald-500/15 text-emerald-300">+Pilates</span>
       </button>
 
       <button onclick="selectWorkoutDay(3, this)" class="day-btn py-2 px-1 text-center" style="--dc:var(--push-h)">
-        <span class="font-mono-dm text-[9px] text-[#8a8885] block">THỨ 4</span>
-        <span class="font-bebas text-lg sm:text-xl block leading-tight text-[#f0ede8]">03 · GYM 2</span>
-        <span class="font-mono-dm text-[9px] text-[#e8d5b0] block">Push · Pull</span>
+        <span class="font-mono-dm text-[9px] text-[#667085] block">THỨ 4</span>
+        <span class="font-bebas text-lg sm:text-xl block leading-tight text-[#0F172A]">03 · GYM 2</span>
+        <span class="font-mono-dm text-[9px] text-[#3B5BFD] block">Push · Pull</span>
         <span class="inline-block mt-0.5 px-1 py-0.5 text-[8px] font-mono-dm rounded bg-emerald-500/15 text-emerald-400">+Hip Thrust</span>
       </button>
 
       <button onclick="selectWorkoutDay(4, this)" class="day-btn py-2 px-1 text-center" style="--dc:var(--zone1)">
-        <span class="font-mono-dm text-[9px] text-[#8a8885] block">THỨ 5</span>
+        <span class="font-mono-dm text-[9px] text-[#667085] block">THỨ 5</span>
         <span class="font-bebas text-lg sm:text-xl block leading-tight text-emerald-400">04 · YOGA Z1</span>
-        <span class="font-mono-dm text-[9px] text-[#8a8885] block">Đạp Xe/Đi Bộ</span>
+        <span class="font-mono-dm text-[9px] text-[#667085] block">Đạp Xe/Đi Bộ</span>
         <span class="inline-block mt-0.5 px-1 py-0.5 text-[8px] font-mono-dm rounded bg-emerald-500/15 text-emerald-300">+Mở Khớp</span>
       </button>
 
       <button onclick="selectWorkoutDay(5, this)" class="day-btn py-2 px-1 text-center" style="--dc:var(--hinge)">
-        <span class="font-mono-dm text-[9px] text-[#8a8885] block">THỨ 6</span>
-        <span class="font-bebas text-lg sm:text-xl block leading-tight text-[#f0ede8]">05 · GYM 3</span>
-        <span class="font-mono-dm text-[9px] text-[#e8d5b0] block">Deadlift · Vai</span>
+        <span class="font-mono-dm text-[9px] text-[#667085] block">THỨ 6</span>
+        <span class="font-bebas text-lg sm:text-xl block leading-tight text-[#0F172A]">05 · GYM 3</span>
+        <span class="font-mono-dm text-[9px] text-[#3B5BFD] block">Deadlift · Vai</span>
         <span class="inline-block mt-0.5 px-1 py-0.5 text-[8px] font-mono-dm rounded bg-emerald-500/15 text-emerald-400">+Giãn Lưng</span>
       </button>
 
       <button onclick="selectWorkoutDay(6, this)" class="day-btn py-2 px-1 text-center" style="--dc:var(--zone3)">
-        <span class="font-mono-dm text-[9px] text-[#8a8885] block">THỨ 7</span>
+        <span class="font-mono-dm text-[9px] text-[#667085] block">THỨ 7</span>
         <span class="font-bebas text-lg sm:text-xl block leading-tight text-rose-400">06 · ĐỎ 4x4</span>
         <span class="font-mono-dm text-[9px] text-rose-300 block">VO2max 20%</span>
         <span class="inline-block mt-0.5 px-1 py-0.5 text-[8px] font-mono-dm rounded bg-rose-500/20 text-rose-300">&gt;162 BPM</span>
@@ -330,10 +436,10 @@
   <section id="tab-treadmill" class="main-section hidden animate-fade space-y-5">
 
     <!-- VISUAL EXPLANATION OF 3 - 6 - 9 - 12 TREADMILL BUTTONS -->
-    <div class="card-dark p-4 sm:p-5 border-l-4 border-[#e8d5b0]">
+    <div class="card-dark p-4 sm:p-5 border-l-4 border-[#3B5BFD]">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
-          <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#e8d5b0]">GIẢI MÃ BẢNG ĐIỀU KHIỂN MÁY CHẠY BỘ CỦA BẠN</span>
+          <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#3B5BFD]">GIẢI MÃ BẢNG ĐIỀU KHIỂN MÁY CHẠY BỘ CỦA BẠN</span>
           <h2 class="font-bebas text-2xl sm:text-3xl tracking-wide">CÁC NÚT BẤM NHANH ĐỘ DỐC (INCLINE 3 · 6 · 9 · 12) = % ĐỘ DỐC!</h2>
         </div>
         <span class="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 font-mono-dm text-[11px]">
@@ -341,7 +447,7 @@
         </span>
       </div>
 
-      <p class="text-xs text-[#8a8885] leading-relaxed mb-4">
+      <p class="text-xs text-[#667085] leading-relaxed mb-4">
         Trên hầu hết các máy chạy bộ phòng gym (Life Fitness, Technogym, Impulse, Matrix...), các nút bấm nhanh <strong>3 - 6 - 9 - 12</strong> ở cột <strong>Incline</strong> chính là <strong>3% - 6% - 9% - 12% độ dốc</strong>. Bạn chỉ cần bấm thẳng vào 4 nút này theo đúng mục đích từng buổi:
       </p>
 
@@ -352,7 +458,7 @@
             <span class="font-mono-dm text-[10px] text-emerald-400">= Dốc 3.0%</span>
           </div>
           <strong class="text-xs text-white block">1. Xả Cơ Sau Gym & Chạy 4x4</strong>
-          <p class="text-[11px] text-[#8a8885] mt-1">
+          <p class="text-[11px] text-[#667085] mt-1">
             • Đi bộ xả cơ 10': <strong>4.4–4.6 km/h</strong> (HR 115 bpm).<br>
             • Chạy bộ 4x4 Đỏ: <strong>7.2–8.2 km/h</strong> (HR &gt;162 bpm).
           </p>
@@ -364,7 +470,7 @@
             <span class="font-mono-dm text-[10px] text-emerald-300">= Dốc 6.0%</span>
           </div>
           <strong class="text-xs text-white block">2. Ngày Hồi Phục Sức Bền Z1</strong>
-          <p class="text-[11px] text-[#8a8885] mt-1">
+          <p class="text-[11px] text-[#667085] mt-1">
             • Đi bộ 20–30 phút ở tốc độ <strong>4.5–5.0 km/h</strong>.<br>
             • Giữ nhịp tim phẳng ở <strong>120–135 bpm</strong> (Không vượt 138).
           </p>
@@ -376,7 +482,7 @@
             <span class="font-mono-dm text-[10px] text-rose-400">= Dốc 9.0%</span>
           </div>
           <strong class="text-xs text-white block">3. Đi Bộ Dốc VO2max (Không Chạy)</strong>
-          <p class="text-[11px] text-[#8a8885] mt-1">
+          <p class="text-[11px] text-[#667085] mt-1">
             • Dành cho ngày ngại chạy bộ.<br>
             • Đi bộ nhanh <strong>5.2–5.6 km/h</strong> suốt 4 phút → HR vọt lên <strong>162–172 bpm</strong>!
           </p>
@@ -388,7 +494,7 @@
             <span class="font-mono-dm text-[10px] text-rose-500">= Dốc 12.0%</span>
           </div>
           <strong class="text-xs text-white block">4. Leo Núi Đỉnh VO2max</strong>
-          <p class="text-[11px] text-[#8a8885] mt-1">
+          <p class="text-[11px] text-[#667085] mt-1">
             • Đi bộ <strong>4.8–5.3 km/h</strong> (Không vịn tay vào máy!).<br>
             • Kích thích tối đa cơ mông, đùi sau và đẩy HR lên <strong>165–178+ bpm</strong>.
           </p>
@@ -400,14 +506,14 @@
     <div class="card-dark p-4 sm:p-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3 mb-4">
         <div>
-          <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#e8d5b0]">BẢNG CÀI ĐẶT THEO NÚT 3 - 6 - 9 - 12</span>
+          <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#3B5BFD]">BẢNG CÀI ĐẶT THEO NÚT 3 - 6 - 9 - 12</span>
           <h3 class="font-bebas text-2xl tracking-wide">CHI TIẾT TỪNG PHÚT CHO 3 LOẠI BUỔI TẬP</h3>
         </div>
         <div class="flex flex-wrap gap-1.5">
-          <button onclick="selectTreadmillPreset('flush', this)" class="tm-preset-btn px-2.5 py-1.5 rounded text-[11px] font-mono-dm bg-[#e8d5b0] text-[#0e0e0f] font-medium transition">
+          <button onclick="selectTreadmillPreset('flush', this)" class="tm-preset-btn px-2.5 py-1.5 rounded text-[11px] font-mono-dm bg-[#3B5BFD] text-on-accent font-medium transition">
             1. Xả Cơ Sau Gym (Nút 3)
           </button>
-          <button onclick="selectTreadmillPreset('recovery', this)" class="tm-preset-btn px-2.5 py-1.5 rounded text-[11px] font-mono-dm bg-white/5 text-[#8a8885] hover:text-white transition">
+          <button onclick="selectTreadmillPreset('recovery', this)" class="tm-preset-btn px-2.5 py-1.5 rounded text-[11px] font-mono-dm bg-white/5 text-[#667085] hover:text-white transition">
             2. Ngày Hồi Phục (Nút 3 → 6)
           </button>
           <button onclick="selectTreadmillPreset('vo2max', this)" class="tm-preset-btn px-2.5 py-1.5 rounded text-[11px] font-mono-dm bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 transition">
@@ -426,11 +532,11 @@
           <span class="font-mono-dm text-[10px] uppercase tracking-widest text-rose-400">TRỢ LÝ DẪN NHỊP CHỐNG SẬP NGUỒN Ở PHÚT THỨ 4</span>
           <h3 class="font-bebas text-2xl sm:text-3xl tracking-wide">ĐỒNG HỒ DẪN NHỊP BÀI 4x4 & BƯỚC ĐỆM 4x3</h3>
         </div>
-        <div class="flex bg-[#0e0e0f] p-1 rounded border border-white/10 shrink-0 self-start">
-          <button id="proto4x3Btn" onclick="setVo2Protocol(180)" class="px-2.5 py-1.5 rounded text-xs font-mono-dm bg-[#e8d5b0] text-[#0e0e0f] font-medium">
+        <div class="flex bg-[#F4F6FB] p-1 rounded border border-white/10 shrink-0 self-start">
+          <button id="proto4x3Btn" onclick="setVo2Protocol(180)" class="px-2.5 py-1.5 rounded text-xs font-mono-dm bg-[#3B5BFD] text-on-accent font-medium">
             Bước đệm: 4 × 3 Phút
           </button>
-          <button id="proto4x4Btn" onclick="setVo2Protocol(240)" class="px-2.5 py-1.5 rounded text-xs font-mono-dm text-[#8a8885] hover:text-white">
+          <button id="proto4x4Btn" onclick="setVo2Protocol(240)" class="px-2.5 py-1.5 rounded text-xs font-mono-dm text-[#667085] hover:text-white">
             Chuẩn Na Uy: 4 × 4 Phút
           </button>
         </div>
@@ -439,7 +545,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
         <div class="card-dark-2 p-4 text-center">
           <span id="vo2RoundBadge" class="font-mono-dm text-[11px] uppercase tracking-widest text-rose-400 block mb-1">SẴN SÀNG · VÒNG 1 / 4</span>
-          <div id="vo2ClockDisplay" class="font-bebas text-6xl text-[#f0ede8] leading-none my-2">03:00</div>
+          <div id="vo2ClockDisplay" class="font-bebas text-6xl text-[#0F172A] leading-none my-2">03:00</div>
           <span id="vo2PhaseLabel" class="font-mono-dm text-xs text-emerald-400 block">Chế độ: 3 Phút Nặng : 3 Phút Nghỉ</span>
           <div class="flex justify-center gap-2 mt-4">
             <button onclick="startVo2Session()" class="px-4 py-2 rounded bg-rose-500 text-white font-mono-dm text-xs font-medium uppercase hover:bg-rose-600 transition">
@@ -448,7 +554,7 @@
             <button onclick="switchVo2PhaseManual()" class="px-3 py-2 rounded bg-white/5 border border-white/15 font-mono-dm text-xs hover:bg-white/10 transition">
               ⏭ Qua Hiệp
             </button>
-            <button onclick="resetVo2Coach()" class="px-2.5 py-2 rounded bg-white/5 border border-white/15 font-mono-dm text-xs text-[#8a8885] hover:text-white transition">
+            <button onclick="resetVo2Coach()" class="px-2.5 py-2 rounded bg-white/5 border border-white/15 font-mono-dm text-xs text-[#667085] hover:text-white transition">
               ↺
             </button>
           </div>
@@ -456,31 +562,31 @@
 
         <div class="md:col-span-2 card-dark-2 p-4 space-y-3">
           <div class="flex items-center justify-between border-b border-white/10 pb-2">
-            <span class="font-mono-dm text-xs text-[#e8d5b0]" id="vo2CurrentMinuteTitle">HƯỚNG DẪN NÚT BẤM & HƠI THỞ TỪNG PHÚT:</span>
+            <span class="font-mono-dm text-xs text-[#3B5BFD]" id="vo2CurrentMinuteTitle">HƯỚNG DẪN NÚT BẤM & HƠI THỞ TỪNG PHÚT:</span>
             <span class="font-mono-dm text-[11px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">Đích: 162–176+ bpm</span>
           </div>
-          <p id="vo2LiveInstruction" class="text-xs sm:text-sm text-[#f0ede8] leading-relaxed">
+          <p id="vo2LiveInstruction" class="text-xs sm:text-sm text-[#0F172A] leading-relaxed">
             Khởi động 6–8 phút ở <strong>Nút Dốc 3 · Tốc độ 4.8 → 6.0 km/h</strong> cho nhịp tim lên ~130 bpm. Khi vào Vòng 1, bấm <strong>Nút Dốc 3 + Chạy 7.5 km/h</strong> (hoặc <strong>Nút Dốc 9 + Đi bộ 5.4 km/h</strong>) và giữ cố định suốt hiệp!
           </p>
           <div class="grid grid-cols-4 gap-1.5 pt-1 text-center font-mono-dm text-[10px]">
-            <div id="minBox1" class="p-2 rounded bg-[#0e0e0f] border border-white/10">
-              <strong class="block text-[#e8d5b0]">PHÚT 1</strong>
-              <span class="text-[#8a8885]">135→148</span>
+            <div id="minBox1" class="p-2 rounded bg-[#F4F6FB] border border-white/10">
+              <strong class="block text-[#3B5BFD]">PHÚT 1</strong>
+              <span class="text-[#667085]">135→148</span>
               <span class="block text-[9px] text-emerald-400">Giữ đều!</span>
             </div>
-            <div id="minBox2" class="p-2 rounded bg-[#0e0e0f] border border-white/10">
-              <strong class="block text-[#e8d5b0]">PHÚT 2</strong>
-              <span class="text-[#8a8885]">150→160</span>
+            <div id="minBox2" class="p-2 rounded bg-[#F4F6FB] border border-white/10">
+              <strong class="block text-[#3B5BFD]">PHÚT 2</strong>
+              <span class="text-[#667085]">150→160</span>
               <span class="block text-[9px] text-amber-300">Thở 2:2</span>
             </div>
-            <div id="minBox3" class="p-2 rounded bg-[#0e0e0f] border border-white/10">
+            <div id="minBox3" class="p-2 rounded bg-[#F4F6FB] border border-white/10">
               <strong class="block text-rose-400">PHÚT 3</strong>
-              <span class="text-[#8a8885]">162→170</span>
+              <span class="text-[#667085]">162→170</span>
               <span class="block text-[9px] text-rose-300">Vùng Đỏ!</span>
             </div>
-            <div id="minBox4" class="p-2 rounded bg-[#0e0e0f] border border-white/10">
+            <div id="minBox4" class="p-2 rounded bg-[#F4F6FB] border border-white/10">
               <strong class="block text-rose-400">PHÚT 4</strong>
-              <span class="text-[#8a8885]">166→178</span>
+              <span class="text-[#667085]">166→178</span>
               <span class="block text-[9px] text-rose-300">Đỉnh VO2!</span>
             </div>
           </div>
@@ -501,19 +607,19 @@
         <span id="readinessBadge" class="font-mono-dm text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
           TRẠNG THÁI XANH · HỆ THẦN KINH SUNG SỨC
         </span>
-        <span class="font-mono-dm text-xs text-[#8a8885]" id="currentDateDisplay"></span>
+        <span class="font-mono-dm text-xs text-[#667085]" id="currentDateDisplay"></span>
       </div>
-      <h2 id="readinessTitle" class="font-bebas text-2xl sm:text-3xl text-[#f0ede8] tracking-wide mb-1">
+      <h2 id="readinessTitle" class="font-bebas text-2xl sm:text-3xl text-[#0F172A] tracking-wide mb-1">
         SẴN SÀNG TĂNG TẠ HOẶC CHẠY BIẾN TỐC ĐỎ VO2MAX
       </h2>
-      <p id="readinessAdvice" class="text-xs sm:text-sm text-[#8a8885] leading-relaxed">
+      <p id="readinessAdvice" class="text-xs sm:text-sm text-[#667085] leading-relaxed">
         Nhịp tim ngủ thấp nhất của bạn giữ quanh mốc nền 47 bpm và Energy Score cao.
       </p>
       <div class="mt-4 flex flex-wrap gap-2">
-        <button onclick="saveDailyHealthSnapshot()" class="px-4 py-2 rounded bg-[#e8d5b0] text-[#0e0e0f] font-mono-dm text-xs font-medium uppercase tracking-wider hover:opacity-90 transition">
+        <button onclick="saveDailyHealthSnapshot()" class="px-4 py-2 rounded bg-[#3B5BFD] text-on-accent font-mono-dm text-xs font-medium uppercase tracking-wider hover:opacity-90 transition">
           💾 Lưu Bản Ghi Sức Khỏe Hôm Nay Vào Biểu Đồ
         </button>
-        <button onclick="jumpToRecommendedSession()" class="px-3 py-2 rounded bg-white/5 border border-white/15 text-[#f0ede8] font-mono-dm text-xs uppercase tracking-wider hover:bg-white/10 transition">
+        <button onclick="jumpToRecommendedSession()" class="px-3 py-2 rounded bg-white/5 border border-white/15 text-[#0F172A] font-mono-dm text-xs uppercase tracking-wider hover:bg-white/10 transition">
           → Mở Buổi Tập Khuyến Nghị
         </button>
       </div>
@@ -523,44 +629,44 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="card-dark p-4">
         <div class="flex justify-between items-start mb-1">
-          <label class="font-mono-dm text-[11px] uppercase tracking-wider text-[#8a8885]">Nhịp Tim Ngủ Min</label>
-          <span class="font-mono-dm text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-[#e8d5b0]">Nền: 47 bpm</span>
+          <label class="font-mono-dm text-[11px] uppercase tracking-wider text-[#667085]">Nhịp Tim Ngủ Min</label>
+          <span class="font-mono-dm text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-[#3B5BFD]">Nền: 47 bpm</span>
         </div>
         <div class="flex items-baseline gap-3 my-2">
-          <input type="number" inputmode="decimal" id="inputSleepHR" value="47" min="35" max="100" oninput="evaluateReadiness()" class="input-dark text-2xl font-bebas w-24 text-center text-[#e8d5b0]">
-          <span class="font-mono-dm text-xs text-[#8a8885]">bpm (Watch 7)</span>
+          <input type="number" inputmode="decimal" id="inputSleepHR" value="47" min="35" max="100" oninput="evaluateReadiness()" class="input-dark text-2xl font-bebas w-24 text-center text-[#3B5BFD]">
+          <span class="font-mono-dm text-xs text-[#667085]">bpm (Watch 7)</span>
         </div>
-        <input type="range" id="sliderSleepHR" min="40" max="65" value="47" oninput="syncSleepHR(this.value)" class="w-full accent-[#e8d5b0] cursor-pointer">
+        <input type="range" id="sliderSleepHR" min="40" max="65" value="47" oninput="syncSleepHR(this.value)" class="w-full accent-[#3B5BFD] cursor-pointer">
       </div>
 
       <div class="card-dark p-4">
         <div class="flex justify-between items-start mb-1">
-          <label class="font-mono-dm text-[11px] uppercase tracking-wider text-[#8a8885]">Watch 7 Energy Score</label>
+          <label class="font-mono-dm text-[11px] uppercase tracking-wider text-[#667085]">Watch 7 Energy Score</label>
           <span class="font-mono-dm text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-emerald-400">0 – 100 điểm</span>
         </div>
         <div class="flex items-baseline gap-3 my-2">
           <input type="number" inputmode="decimal" id="inputEnergyScore" value="82" min="1" max="100" oninput="evaluateReadiness()" class="input-dark text-2xl font-bebas w-24 text-center text-emerald-400">
-          <span class="font-mono-dm text-xs text-[#8a8885]">điểm S-Health</span>
+          <span class="font-mono-dm text-xs text-[#667085]">điểm S-Health</span>
         </div>
         <input type="range" id="sliderEnergyScore" min="30" max="100" value="82" oninput="syncEnergyScore(this.value)" class="w-full accent-emerald-400 cursor-pointer">
       </div>
 
       <div class="card-dark p-4 flex flex-col justify-between">
         <div>
-          <label class="font-mono-dm text-[11px] uppercase tracking-wider text-[#8a8885] block mb-2">Cảm Giác Cơ Bắp Sáng Nay</label>
+          <label class="font-mono-dm text-[11px] uppercase tracking-wider text-[#667085] block mb-2">Cảm Giác Cơ Bắp Sáng Nay</label>
           <div class="grid grid-cols-3 gap-1.5 mt-2">
             <button onclick="setCnsFeeling('fresh')" id="cns-fresh" class="cns-btn py-2.5 px-2 rounded border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-mono-dm text-[11px] text-center transition">
               Tươi Mới
             </button>
-            <button onclick="setCnsFeeling('normal')" id="cns-normal" class="cns-btn py-2.5 px-2 rounded border border-white/10 bg-[#1e1e21] text-[#8a8885] font-mono-dm text-[11px] text-center transition">
+            <button onclick="setCnsFeeling('normal')" id="cns-normal" class="cns-btn py-2.5 px-2 rounded border border-white/10 bg-[#F1F4F9] text-[#667085] font-mono-dm text-[11px] text-center transition">
               Ổn Định
             </button>
-            <button onclick="setCnsFeeling('sore')" id="cns-sore" class="cns-btn py-2.5 px-2 rounded border border-white/10 bg-[#1e1e21] text-[#8a8885] font-mono-dm text-[11px] text-center transition">
+            <button onclick="setCnsFeeling('sore')" id="cns-sore" class="cns-btn py-2.5 px-2 rounded border border-white/10 bg-[#F1F4F9] text-[#667085] font-mono-dm text-[11px] text-center transition">
               Mỏi Sâu
             </button>
           </div>
         </div>
-        <p class="text-[11px] text-[#8a8885] mt-2 font-mono-dm">
+        <p class="text-[11px] text-[#667085] mt-2 font-mono-dm">
           Bấm "Lưu Bản Ghi Sức Khỏe" để vẽ biểu đồ theo dõi dài hạn.
         </p>
       </div>
@@ -573,7 +679,7 @@
           <span class="font-mono-dm text-[10px] uppercase tracking-widest text-emerald-400">QUY TẮC PHÂN BỔ SEILER 80/20</span>
           <h3 class="font-bebas text-2xl tracking-wide">BỘ ĐẾM TỶ LỆ VÙNG NHỊP TIM TRONG TUẦN</h3>
         </div>
-        <button onclick="resetWeeklyZones()" class="font-mono-dm text-[11px] text-[#8a8885] hover:text-white underline">Reset tuần mới</button>
+        <button onclick="resetWeeklyZones()" class="font-mono-dm text-[11px] text-[#667085] hover:text-white underline">Reset tuần mới</button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
@@ -581,7 +687,7 @@
           <label class="font-mono-dm text-[11px] text-emerald-400 block">VÙNG 1 XANH (105–138 bpm)</label>
           <div class="flex items-center gap-2 mt-1.5">
             <input type="number" inputmode="decimal" id="z1Minutes" value="110" min="0" oninput="updatePolarizedMeter()" class="input-dark w-24 text-center text-emerald-400 font-bold">
-            <span class="font-mono-dm text-xs text-[#8a8885]">phút / tuần</span>
+            <span class="font-mono-dm text-xs text-[#667085]">phút / tuần</span>
           </div>
         </div>
 
@@ -589,7 +695,7 @@
           <label class="font-mono-dm text-[11px] text-amber-400 block">VÙNG 2 VÀNG (139–161 bpm)</label>
           <div class="flex items-center gap-2 mt-1.5">
             <input type="number" inputmode="decimal" id="z2Minutes" value="10" min="0" oninput="updatePolarizedMeter()" class="input-dark w-24 text-center text-amber-400 font-bold">
-            <span class="font-mono-dm text-xs text-[#8a8885]">phút / tuần</span>
+            <span class="font-mono-dm text-xs text-[#667085]">phút / tuần</span>
           </div>
         </div>
 
@@ -597,12 +703,12 @@
           <label class="font-mono-dm text-[11px] text-rose-400 block">VÙNG 3 ĐỎ (162–185 bpm)</label>
           <div class="flex items-center gap-2 mt-1.5">
             <input type="number" inputmode="decimal" id="z3Minutes" value="20" min="0" oninput="updatePolarizedMeter()" class="input-dark w-24 text-center text-rose-400 font-bold">
-            <span class="font-mono-dm text-xs text-[#8a8885]">phút / tuần</span>
+            <span class="font-mono-dm text-xs text-[#667085]">phút / tuần</span>
           </div>
         </div>
       </div>
 
-      <div class="h-7 w-full rounded-md overflow-hidden flex bg-[#0e0e0f] border border-white/10 mb-2">
+      <div class="h-7 w-full rounded-md overflow-hidden flex bg-[#F4F6FB] border border-white/10 mb-2">
         <div id="barZ1" class="bg-emerald-500 h-full flex items-center justify-center font-mono-dm text-[11px] text-black font-bold transition-all" style="width: 78%">78%</div>
         <div id="barZ2" class="bg-amber-400 h-full flex items-center justify-center font-mono-dm text-[11px] text-black font-bold transition-all" style="width: 7%">7%</div>
         <div id="barZ3" class="bg-rose-500 h-full flex items-center justify-center font-mono-dm text-[11px] text-white font-bold transition-all" style="width: 15%">15%</div>
@@ -614,28 +720,28 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="card-dark p-4 sm:p-5 flex flex-col justify-between">
         <div>
-          <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#e8d5b0]">THƯỚC ĐO ĐỘ BỀN BỈ (DURABILITY)</span>
+          <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#3B5BFD]">THƯỚC ĐO ĐỘ BỀN BỈ (DURABILITY)</span>
           <h3 class="font-bebas text-2xl tracking-wide mb-1">ĐỘ TRƯỢT NHỊP TIM (CARDIAC DRIFT)</h3>
-          <p class="text-xs text-[#8a8885] mb-3">
+          <p class="text-xs text-[#667085] mb-3">
             Khi đi bộ <strong>Nút Dốc 6</strong> trong 30 phút giữ nguyên tốc độ, nhập HR trung bình nửa đầu và nửa cuối:
           </p>
           <div class="grid grid-cols-2 gap-3 mb-3">
             <div>
-              <label class="font-mono-dm text-[10px] uppercase text-[#8a8885] block mb-1">HR Phút 5–15 (bpm)</label>
+              <label class="font-mono-dm text-[10px] uppercase text-[#667085] block mb-1">HR Phút 5–15 (bpm)</label>
               <input type="number" inputmode="decimal" id="driftHr1" value="125" oninput="calculateCardiacDrift()" class="input-dark w-full text-center">
             </div>
             <div>
-              <label class="font-mono-dm text-[10px] uppercase text-[#8a8885] block mb-1">HR Phút 15–30 (bpm)</label>
+              <label class="font-mono-dm text-[10px] uppercase text-[#667085] block mb-1">HR Phút 15–30 (bpm)</label>
               <input type="number" inputmode="decimal" id="driftHr2" value="129" oninput="calculateCardiacDrift()" class="input-dark w-full text-center">
             </div>
           </div>
         </div>
         <div id="driftResultBox" class="card-dark-2 p-3 border-l-2 border-emerald-400">
           <div class="flex justify-between items-center mb-1">
-            <span class="font-mono-dm text-xs text-[#8a8885]">Độ trượt (Drift):</span>
+            <span class="font-mono-dm text-xs text-[#667085]">Độ trượt (Drift):</span>
             <span id="driftPercentVal" class="font-bebas text-2xl text-emerald-400">3.20%</span>
           </div>
-          <p id="driftAdviceText" class="text-xs text-[#f0ede8]"></p>
+          <p id="driftAdviceText" class="text-xs text-[#0F172A]"></p>
         </div>
       </div>
 
@@ -643,26 +749,26 @@
         <div>
           <span class="font-mono-dm text-[10px] uppercase tracking-widest text-rose-400">KIỂM TRA TRẦN VO2MAX (BUỔI 06)</span>
           <h3 class="font-bebas text-2xl tracking-wide mb-1">ĐỈNH NHỊP TIM & HỒI PHỤC 1 PHÚT (HRR)</h3>
-          <p class="text-xs text-[#8a8885] mb-3">
+          <p class="text-xs text-[#667085] mb-3">
             Nhập nhịp tim đỉnh đạt được ở phút thứ 3–4 của bài 4x4 và nhịp tim sau 1 phút đi bộ nghỉ:
           </p>
           <div class="grid grid-cols-2 gap-3 mb-3">
             <div>
-              <label class="font-mono-dm text-[10px] uppercase text-[#8a8885] block mb-1">Đỉnh HR 4x4 (bpm)</label>
+              <label class="font-mono-dm text-[10px] uppercase text-[#667085] block mb-1">Đỉnh HR 4x4 (bpm)</label>
               <input type="number" inputmode="decimal" id="peakHrInput" value="168" oninput="calculateVo2Recovery()" class="input-dark w-full text-center text-rose-400 font-bold">
             </div>
             <div>
-              <label class="font-mono-dm text-[10px] uppercase text-[#8a8885] block mb-1">HR Sau 1' Nghỉ (bpm)</label>
+              <label class="font-mono-dm text-[10px] uppercase text-[#667085] block mb-1">HR Sau 1' Nghỉ (bpm)</label>
               <input type="number" inputmode="decimal" id="recHrInput" value="136" oninput="calculateVo2Recovery()" class="input-dark w-full text-center text-emerald-400 font-bold">
             </div>
           </div>
         </div>
         <div id="vo2ResultBox" class="card-dark-2 p-3 border-l-2 border-rose-400">
           <div class="flex justify-between items-center mb-1">
-            <span class="font-mono-dm text-xs text-[#8a8885]">Tốc độ hạ HR sau 1 phút:</span>
+            <span class="font-mono-dm text-xs text-[#667085]">Tốc độ hạ HR sau 1 phút:</span>
             <span id="hrrVal" class="font-bebas text-2xl text-emerald-400">-32 BPM</span>
           </div>
-          <p id="vo2AdviceText" class="text-xs text-[#f0ede8]"></p>
+          <p id="vo2AdviceText" class="text-xs text-[#0F172A]"></p>
         </div>
       </div>
     </div>
@@ -678,7 +784,7 @@
     <div class="card-dark p-4 sm:p-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3 mb-4">
         <div>
-          <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#e8d5b0]">PHÂN TÍCH TIẾN ĐỘ TĂNG TẠ (PROGRESSIVE OVERLOAD)</span>
+          <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#3B5BFD]">PHÂN TÍCH TIẾN ĐỘ TĂNG TẠ (PROGRESSIVE OVERLOAD)</span>
           <h3 class="font-bebas text-2xl tracking-wide">BIỂU ĐỒ LỊCH SỬ MỨC TẠ & ƯỚC TÍNH 1RM</h3>
         </div>
         <select id="chartExerciseSelect" onchange="renderStrengthChart()" class="input-dark text-xs font-mono-dm py-1.5 px-3">
@@ -693,7 +799,7 @@
         </select>
       </div>
 
-      <div id="strengthChartBox" class="w-full h-48 bg-[#0e0e0f] rounded-lg border border-white/10 p-3 flex items-center justify-center"></div>
+      <div id="strengthChartBox" class="w-full h-48 bg-[#F4F6FB] rounded-lg border border-white/10 p-3 flex items-center justify-center"></div>
       <div id="strengthStatsRow" class="grid grid-cols-3 gap-2 mt-3 text-center"></div>
     </div>
 
@@ -709,16 +815,16 @@
         </button>
       </div>
 
-      <div id="healthChartBox" class="w-full h-44 bg-[#0e0e0f] rounded-lg border border-white/10 p-3 flex items-center justify-center"></div>
+      <div id="healthChartBox" class="w-full h-44 bg-[#F4F6FB] rounded-lg border border-white/10 p-3 flex items-center justify-center"></div>
     </div>
 
     <!-- DATA EXPORT & BACKUP CENTER (CSV FOR EXCEL + JSON RESTORE) -->
-    <div class="card-dark p-4 sm:p-5 border-l-4 border-[#e8d5b0]">
+    <div class="card-dark p-4 sm:p-5 border-l-4 border-[#3B5BFD]">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3 mb-4">
         <div>
-          <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#e8d5b0]">AN TOÀN DỮ LIỆU & XUẤT FILE PHÂN TÍCH</span>
+          <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#3B5BFD]">AN TOÀN DỮ LIỆU & XUẤT FILE PHÂN TÍCH</span>
           <h3 class="font-bebas text-2xl tracking-wide">XUẤT EXCEL (CSV) & SAO LƯU / KHÔI PHỤC DỮ LIỆU</h3>
-          <p class="text-xs text-[#8a8885]">
+          <p class="text-xs text-[#667085]">
             Mọi mức tạ và nhịp tim đều được lưu tự động trên trình duyệt. Bạn có thể xuất ra file <strong>.CSV</strong> để mở trên Excel / Google Sheets hoặc sao lưu file <strong>.JSON</strong> khi đổi điện thoại.
           </p>
         </div>
@@ -731,13 +837,13 @@
         <button onclick="exportHealthCSV()" class="p-3 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 font-mono-dm text-xs text-center hover:bg-sky-500/25 transition">
           ❤️ Xuất CSV Dữ Liệu Nhịp Tim (Excel)
         </button>
-        <button onclick="exportDataJson()" class="p-3 rounded-lg bg-[#e8d5b0]/15 border border-[#e8d5b0]/30 text-[#e8d5b0] font-mono-dm text-xs text-center hover:bg-[#e8d5b0]/25 transition">
+        <button onclick="exportDataJson()" class="p-3 rounded-lg bg-[#3B5BFD]/15 border border-[#3B5BFD]/30 text-[#3B5BFD] font-mono-dm text-xs text-center hover:bg-[#3B5BFD]/25 transition">
           💾 Tải File Sao Lưu Toàn Bộ (.JSON)
         </button>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
-        <label class="px-3 py-1.5 rounded bg-white/5 border border-white/15 font-mono-dm text-[11px] text-[#f0ede8] cursor-pointer hover:bg-white/10">
+        <label class="px-3 py-1.5 rounded bg-white/5 border border-white/15 font-mono-dm text-[11px] text-[#0F172A] cursor-pointer hover:bg-white/10">
           📂 Khôi Phục Từ File .JSON Đã Lưu
           <input type="file" accept=".json" onchange="importDataJson(event)" class="hidden">
         </label>
@@ -749,7 +855,7 @@
 
     <!-- Detailed Log List -->
     <div class="card-dark p-4 sm:p-5">
-      <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#8a8885]">NHẬT KÝ CHI TIẾT (TẠ & SỨC KHỎE)</span>
+      <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#667085]">NHẬT KÝ CHI TIẾT (TẠ & SỨC KHỎE)</span>
       <h3 class="font-bebas text-2xl tracking-wide mb-3">DANH SÁCH CÁC SET TẠ & BUỔI TẬP ĐÃ LƯU</h3>
       <div id="historyLogList" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
     </div>
@@ -759,10 +865,10 @@
 </main>
 
 <!-- FLOATING REST & INTERVAL TIMER BAR (ABOVE BOTTOM NAV ON MOBILE) -->
-<div class="fixed bottom-[60px] md:bottom-0 left-0 right-0 bg-[#161618]/95 backdrop-blur-md border-t border-white/15 px-3 py-2 z-40">
+<div class="rest-bar fixed bottom-[60px] md:bottom-0 left-0 right-0 bg-[#FFFFFF]/95 backdrop-blur-md border-t border-white/15 px-3 py-2 z-40">
   <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
     <div class="flex items-center gap-2.5 overflow-x-auto">
-      <div id="timerDisplay" class="font-bebas text-3xl text-[#e8d5b0] leading-none w-16 text-center shrink-0">00:00</div>
+      <div id="timerDisplay" class="font-bebas text-3xl text-[#3B5BFD] leading-none w-16 text-center shrink-0">00:00</div>
       <div class="flex items-center gap-1 shrink-0">
         <button onclick="startCountdown(60, 'Nghỉ 60s')" class="px-2 py-1 rounded bg-white/5 hover:bg-white/15 font-mono-dm text-[10px] border border-white/10">1:00</button>
         <button onclick="startCountdown(90, 'Nghỉ 90s')" class="px-2 py-1 rounded bg-white/5 hover:bg-white/15 font-mono-dm text-[10px] border border-white/10">1:30</button>
@@ -771,34 +877,30 @@
         <button onclick="startCountdown(240, 'VO2MAX 4 PHÚT!', true)" class="px-2 py-1 rounded bg-rose-500/20 text-rose-300 font-mono-dm text-[10px] border border-rose-500/30">4:00 Đỏ</button>
       </div>
     </div>
-    <button onclick="stopCountdown()" class="px-2.5 py-1 rounded bg-white/5 border border-white/10 font-mono-dm text-[10px] text-[#8a8885] hover:text-white shrink-0">
+    <button onclick="stopCountdown()" class="px-2.5 py-1 rounded bg-white/5 border border-white/10 font-mono-dm text-[10px] text-[#667085] hover:text-white shrink-0">
       Dừng
     </button>
   </div>
 </div>
 
 <!-- MOBILE FIXED BOTTOM NAVIGATION BAR (< 768px) -->
-<nav class="md:hidden fixed bottom-0 left-0 right-0 h-[60px] bg-[#0e0e0f]/95 backdrop-blur-md border-t border-white/15 grid grid-cols-4 z-50">
+<nav class="bottom-nav md:hidden fixed bottom-0 left-0 right-0 bg-[#F4F6FB]/95 backdrop-blur-md border-t border-white/15 grid grid-cols-4 z-50">
   <button onclick="switchMainTab('tab-workout', 0)" class="mob-nav-btn active flex flex-col items-center justify-center py-1">
-    <span class="font-bebas text-lg leading-none">01 · LỊCH & TẠ</span>
-    <span class="font-mono-dm text-[9px] opacity-80">6 Buổi + Lưu Kg</span>
+    <span class="ico">🏋️</span><span class="lbl">Lịch tập</span>
   </button>
   <button onclick="switchMainTab('tab-treadmill', 1)" class="mob-nav-btn flex flex-col items-center justify-center py-1">
-    <span class="font-bebas text-lg leading-none">02 · MÁY CHẠY</span>
-    <span class="font-mono-dm text-[9px] opacity-80">Nút 3-6-9-12</span>
+    <span class="ico">🏃</span><span class="lbl">Máy chạy</span>
   </button>
   <button onclick="switchMainTab('tab-biometrics', 2)" class="mob-nav-btn flex flex-col items-center justify-center py-1">
-    <span class="font-bebas text-lg leading-none">03 · SỨC KHỎE</span>
-    <span class="font-mono-dm text-[9px] opacity-80">Watch 7 · 80/20</span>
+    <span class="ico">❤️</span><span class="lbl">Sức khỏe</span>
   </button>
   <button onclick="switchMainTab('tab-history', 3)" class="mob-nav-btn flex flex-col items-center justify-center py-1">
-    <span class="font-bebas text-lg leading-none">04 · DỮ LIỆU</span>
-    <span class="font-mono-dm text-[9px] opacity-80">Biểu Đồ · CSV</span>
+    <span class="ico">📊</span><span class="lbl">Dữ liệu</span>
   </button>
 </nav>
 
 <!-- NOTIFICATION TOAST -->
-<div id="toastBox" class="fixed top-4 right-4 left-4 sm:left-auto bg-[#1e1e21] border border-[#e8d5b0] text-[#f0ede8] px-4 py-2.5 rounded-lg shadow-2xl font-mono-dm text-xs z-50 hidden text-center"></div>
+<div id="toastBox" class="fixed top-4 right-4 left-4 sm:left-auto bg-[#F1F4F9] border border-[#3B5BFD] text-[#0F172A] px-4 py-2.5 rounded-lg shadow-2xl font-mono-dm text-xs z-50 hidden text-center"></div>
 
 <script>
 /* =====================================================
@@ -1215,7 +1317,7 @@ function getProgressiveOverloadAdvice(item) {
     return {
       lastText: `Mức khởi điểm chuẩn: ${item.defaultWeight} ${item.unit} × ${item.targetReps}`,
       badgeText: `Nhập kg & reps rồi bấm Lưu Set`,
-      badgeClass: "bg-white/5 text-[#8a8885] border-white/10",
+      badgeClass: "bg-white/5 text-[#667085] border-white/10",
       suggestedWeight: item.defaultWeight
     };
   }
@@ -1235,7 +1337,7 @@ function getProgressiveOverloadAdvice(item) {
     badgeClass = "bg-amber-500/15 text-amber-300 border-amber-500/30";
   } else {
     badgeText = `✓ Duy trì tốc độ / mức tải ${last.weight} ${item.unit}`;
-    badgeClass = "bg-white/5 text-[#e8d5b0] border-white/15";
+    badgeClass = "bg-white/5 text-[#3B5BFD] border-white/15";
   }
 
   return {
@@ -1273,7 +1375,7 @@ function renderWorkoutDay(dayNum) {
       };
 
       const restBtn = item.restSec > 0 
-        ? `<button onclick="startCountdown(${item.restSec}, 'Nghỉ: ${item.name}')" class="px-2.5 py-1.5 rounded bg-white/5 hover:bg-white/15 border border-white/15 font-mono-dm text-[11px] text-[#e8d5b0] shrink-0">⏱ ${formatSec(item.restSec)}</button>`
+        ? `<button onclick="startCountdown(${item.restSec}, 'Nghỉ: ${item.name}')" class="px-2.5 py-1.5 rounded bg-white/5 hover:bg-white/15 border border-white/15 font-mono-dm text-[11px] text-[#3B5BFD] shrink-0">⏱ ${formatSec(item.restSec)}</button>`
         : '';
 
       const watchBadge = item.watchTarget 
@@ -1287,14 +1389,14 @@ function renderWorkoutDay(dayNum) {
           <!-- Top Row: Title + Pattern + Sets + Timer -->
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-start gap-2.5">
-              <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleExerciseDone('${item.id}')" class="mt-1 w-4 h-4 accent-[#e8d5b0] rounded cursor-pointer shrink-0">
+              <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleExerciseDone('${item.id}')" class="mt-1 w-4 h-4 accent-[#3B5BFD] rounded cursor-pointer shrink-0">
               <div>
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="ex-title font-semibold text-sm text-[#f0ede8]">${item.name}</span>
+                  <span class="ex-title font-semibold text-sm text-[#0F172A]">${item.name}</span>
                   <span class="font-mono-dm text-[9px] px-1.5 py-0.5 rounded" style="background:${item.pColor}20;color:${item.pColor}">${item.pattern}</span>
-                  <span class="font-mono-dm text-xs text-[#e8d5b0] font-bold">(${item.sets})</span>
+                  <span class="font-mono-dm text-xs text-[#3B5BFD] font-bold">(${item.sets})</span>
                 </div>
-                <div class="text-[11px] font-mono-dm text-[#8a8885] mt-0.5">${po.lastText}</div>
+                <div class="text-[11px] font-mono-dm text-[#667085] mt-0.5">${po.lastText}</div>
                 <div class="inline-block mt-1 px-2 py-0.5 rounded border font-mono-dm text-[10px] ${po.badgeClass}">
                   ${po.badgeText}
                 </div>
@@ -1305,28 +1407,28 @@ function renderWorkoutDay(dayNum) {
           </div>
 
           <!-- Bottom Row: Mobile-Friendly Weight / Reps / RPE Logging Bar -->
-          <div class="mt-3 pt-2.5 border-t border-white/5 flex flex-wrap items-center justify-between gap-2">
+          <div class="ex-log mt-3 pt-2.5 border-t border-white/5 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <div class="flex items-center bg-[#0e0e0f] rounded border border-white/15 px-2 py-1">
-                <input type="number" inputmode="decimal" step="0.5" id="w_${item.id}" value="${savedDraft.weight}" class="bg-transparent text-[#e8d5b0] font-mono-dm text-base w-14 text-center outline-none font-bold">
-                <span class="font-mono-dm text-[10px] text-[#8a8885] ml-1">${item.unit}</span>
+              <div class="flex items-center bg-[#F4F6FB] rounded border border-white/15 px-2 py-1">
+                <input type="number" inputmode="decimal" step="0.5" id="w_${item.id}" value="${savedDraft.weight}" class="bg-transparent text-[#3B5BFD] font-mono-dm text-base w-14 text-center outline-none font-bold">
+                <span class="font-mono-dm text-[10px] text-[#667085] ml-1">${item.unit}</span>
               </div>
 
-              <span class="font-mono-dm text-xs text-[#8a8885]">×</span>
+              <span class="font-mono-dm text-xs text-[#667085]">×</span>
 
-              <div class="flex items-center bg-[#0e0e0f] rounded border border-white/15 px-2 py-1">
+              <div class="flex items-center bg-[#F4F6FB] rounded border border-white/15 px-2 py-1">
                 <input type="number" inputmode="numeric" id="r_${item.id}" value="${savedDraft.reps}" class="bg-transparent text-white font-mono-dm text-base w-10 text-center outline-none font-bold">
-                <span class="font-mono-dm text-[10px] text-[#8a8885] ml-1">reps/p</span>
+                <span class="font-mono-dm text-[10px] text-[#667085] ml-1">reps/p</span>
               </div>
 
-              <select id="rpe_${item.id}" class="bg-[#0e0e0f] border border-white/15 text-xs font-mono-dm text-[#f0ede8] rounded px-2 py-1.5 outline-none">
+              <select id="rpe_${item.id}" class="bg-[#F4F6FB] border border-white/15 text-xs font-mono-dm text-[#0F172A] rounded px-2 py-1.5 outline-none">
                 <option value="easy" ${savedDraft.rpe === 'easy' ? 'selected' : ''}>Dễ (RPE 7)</option>
                 <option value="ok" ${savedDraft.rpe === 'ok' ? 'selected' : ''}>Vừa (RPE 8)</option>
                 <option value="hard" ${savedDraft.rpe === 'hard' ? 'selected' : ''}>Nặng (RPE 9+)</option>
               </select>
             </div>
 
-            <button onclick="saveExerciseSet('${item.id}', '${item.name.replace(/'/g, "\\'")}', '${item.unit}', ${item.restSec})" class="px-3 py-1.5 rounded bg-[#e8d5b0] text-[#0e0e0f] font-mono-dm text-[11px] font-semibold uppercase tracking-wider hover:opacity-90 transition shrink-0">
+            <button onclick="saveExerciseSet('${item.id}', '${item.name.replace(/'/g, "\\'")}', '${item.unit}', ${item.restSec})" class="px-3 py-1.5 rounded bg-[#3B5BFD] text-on-accent font-mono-dm text-[11px] font-semibold uppercase tracking-wider hover:opacity-90 transition shrink-0">
               ✓ Lưu Set
             </button>
           </div>
@@ -1337,8 +1439,8 @@ function renderWorkoutDay(dayNum) {
     return `
       <div class="space-y-2">
         <div class="flex items-center justify-between border-b border-white/10 pb-1">
-          <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#8a8885]">${phase.title}</span>
-          <span class="font-mono-dm text-[10px] text-[#8a8885]">${phase.time}</span>
+          <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#667085]">${phase.title}</span>
+          <span class="font-mono-dm text-[10px] text-[#667085]">${phase.time}</span>
         </div>
         <div class="space-y-2">
           ${itemsHtml}
@@ -1352,23 +1454,23 @@ function renderWorkoutDay(dayNum) {
       <!-- Day Header -->
       <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-white/10 pb-3.5">
         <div class="flex items-start gap-3">
-          <span class="font-bebas text-5xl sm:text-6xl leading-none text-[#e8d5b0] opacity-30 select-none">${day.number}</span>
+          <span class="font-bebas text-5xl sm:text-6xl leading-none text-[#3B5BFD] opacity-30 select-none">${day.number}</span>
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <h2 class="font-bebas text-2xl sm:text-3xl tracking-wide text-[#f0ede8]">${day.title}</h2>
-              <span class="font-mono-dm text-[10px] px-2 py-0.5 rounded bg-white/5 text-[#e8d5b0] border border-white/10">${day.duration}</span>
+              <h2 class="font-bebas text-2xl sm:text-3xl tracking-wide text-[#0F172A]">${day.title}</h2>
+              <span class="font-mono-dm text-[10px] px-2 py-0.5 rounded bg-white/5 text-[#3B5BFD] border border-white/10">${day.duration}</span>
             </div>
-            <p class="text-xs text-[#8a8885] mt-0.5">${day.subtitle}</p>
+            <p class="text-xs text-[#667085] mt-0.5">${day.subtitle}</p>
             <div class="flex flex-wrap gap-1 mt-2">${patternsHtml}</div>
           </div>
         </div>
 
         <div class="sm:text-right shrink-0">
           <div class="flex sm:justify-end items-center justify-between gap-2 mb-1">
-            <span class="font-mono-dm text-xs text-[#8a8885]">Tiến độ: <strong class="text-[#e8d5b0]">${doneEx}/${totalEx}</strong> (${pct}%)</span>
-            <button onclick="resetDayChecks(${day.id})" class="font-mono-dm text-[10px] text-[#8a8885] hover:text-white underline">Bỏ tích</button>
+            <span class="font-mono-dm text-xs text-[#667085]">Tiến độ: <strong class="text-[#3B5BFD]">${doneEx}/${totalEx}</strong> (${pct}%)</span>
+            <button onclick="resetDayChecks(${day.id})" class="font-mono-dm text-[10px] text-[#667085] hover:text-white underline">Bỏ tích</button>
           </div>
-          <div class="w-full sm:w-36 h-1.5 bg-[#0e0e0f] rounded overflow-hidden">
+          <div class="w-full sm:w-36 h-1.5 bg-[#F4F6FB] rounded overflow-hidden">
             <div class="h-full bg-emerald-400 transition-all" style="width:${pct}%"></div>
           </div>
         </div>
@@ -1378,10 +1480,10 @@ function renderWorkoutDay(dayNum) {
         ${phasesHtml}
       </div>
 
-      <div class="card-dark-2 p-3.5 border-l-2 border-[#e8d5b0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="card-dark-2 p-3.5 border-l-2 border-[#3B5BFD] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#e8d5b0] block mb-0.5">MẸO TỐI ƯU BUỔI ${day.number}</span>
-          <p class="text-xs text-[#8a8885] leading-relaxed">${day.tip}</p>
+          <span class="font-mono-dm text-[10px] uppercase tracking-widest text-[#3B5BFD] block mb-0.5">MẸO TỐI ƯU BUỔI ${day.number}</span>
+          <p class="text-xs text-[#667085] leading-relaxed">${day.tip}</p>
         </div>
         <button onclick="logCompletedWorkout(${day.id})" class="px-4 py-2.5 rounded bg-emerald-500 text-black font-mono-dm text-xs font-bold uppercase tracking-wider shrink-0 hover:bg-emerald-400 transition">
           💾 Hoàn Tất & Lưu Buổi ${day.number}
@@ -1458,12 +1560,12 @@ function setScheduleMode(mode) {
   const m4 = document.getElementById('mode4Btn');
   const desc = document.getElementById('scheduleModeDesc');
   if (mode === 6) {
-    m6.className = "px-2.5 py-1 rounded text-[11px] font-mono-dm bg-[#e8d5b0] text-[#0e0e0f] font-medium transition";
-    m4.className = "px-2.5 py-1 rounded text-[11px] font-mono-dm text-[#8a8885] hover:text-white transition";
+    m6.className = "px-2.5 py-1 rounded text-[11px] font-mono-dm bg-[#3B5BFD] text-on-accent font-medium transition";
+    m4.className = "px-2.5 py-1 rounded text-[11px] font-mono-dm text-[#667085] hover:text-white transition";
     desc.innerHTML = `Đang chọn: <strong>5–6 Buổi/Tuần (Xen kẽ Chuẩn)</strong> — 1 buổi Gym (kèm 10' Nút Dốc 3) xen kẽ 1 buổi Hồi phục (Nút Dốc 6 / Đạp xe / Pilates / Yoga) + 1 buổi Đỏ 4x4.`;
   } else {
-    m4.className = "px-2.5 py-1 rounded text-[11px] font-mono-dm bg-[#e8d5b0] text-[#0e0e0f] font-medium transition";
-    m6.className = "px-2.5 py-1 rounded text-[11px] font-mono-dm text-[#8a8885] hover:text-white transition";
+    m4.className = "px-2.5 py-1 rounded text-[11px] font-mono-dm bg-[#3B5BFD] text-on-accent font-medium transition";
+    m6.className = "px-2.5 py-1 rounded text-[11px] font-mono-dm text-[#667085] hover:text-white transition";
     desc.innerHTML = `Đang chọn: <strong>3–4 Buổi/Tuần (Rút gọn)</strong> — Ưu tiên đi đủ Buổi 01, 03, 05 (Gym) + Buổi 06 (4x4 Đỏ); các ngày nghỉ đi bộ 10,000 bước.`;
   }
   renderWorkoutDay(appState.currentDay);
@@ -1473,7 +1575,7 @@ function selectWorkoutDay(dayNum, btnEl) {
   appState.currentDay = dayNum;
   saveState();
   document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
-  if (btnEl) btnEl.classList.add('active');
+  if (btnEl) { btnEl.classList.add('active'); btnEl.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'}); }
   renderWorkoutDay(dayNum);
 }
 
@@ -1493,7 +1595,7 @@ function syncEnergyScore(val) {
 function setCnsFeeling(feeling) {
   appState.cnsFeeling = feeling;
   document.querySelectorAll('.cns-btn').forEach(b => {
-    b.className = "cns-btn py-2.5 px-2 rounded border border-white/10 bg-[#1e1e21] text-[#8a8885] font-mono-dm text-[11px] text-center transition";
+    b.className = "cns-btn py-2.5 px-2 rounded border border-white/10 bg-[#F1F4F9] text-[#667085] font-mono-dm text-[11px] text-center transition";
   });
   const activeBtn = document.getElementById('cns-' + feeling);
   if (activeBtn) {
@@ -1728,7 +1830,7 @@ function renderStrengthChart() {
   const hist = appState.exerciseHistory[exId] || [];
 
   if (hist.length === 0) {
-    box.innerHTML = `<p class="font-mono-dm text-xs text-[#8a8885] text-center">Chưa có dữ liệu cho bài tập này. Hãy bấm "✓ Lưu Set" ở Tab 01 để vẽ biểu đồ tăng tạ!</p>`;
+    box.innerHTML = `<p class="font-mono-dm text-xs text-[#667085] text-center">Chưa có dữ liệu cho bài tập này. Hãy bấm "✓ Lưu Set" ở Tab 01 để vẽ biểu đồ tăng tạ!</p>`;
     statsRow.innerHTML = '';
     return;
   }
@@ -1746,15 +1848,15 @@ function renderStrengthChart() {
 
   const polylinePts = points.map(p => `${p.x},${p.y}`).join(' ');
   const circlesHtml = points.map(p => `
-    <circle cx="${p.x}" cy="${p.y}" r="5" fill="#e8d5b0" stroke="#0e0e0f" stroke-width="2"/>
-    <text x="${p.x}" y="${p.y - 10}" fill="#f0ede8" font-family="DM Mono" font-size="11" text-anchor="middle">${p.weight}kg×${p.reps}</text>
-    <text x="${p.x}" y="${h - 6}" fill="#8a8885" font-family="DM Mono" font-size="10" text-anchor="middle">${p.date}</text>
+    <circle cx="${p.x}" cy="${p.y}" r="5" fill="#3B5BFD" stroke="#F4F6FB" stroke-width="2"/>
+    <text x="${p.x}" y="${p.y - 10}" fill="#0F172A" font-family="DM Mono" font-size="11" text-anchor="middle">${p.weight}kg×${p.reps}</text>
+    <text x="${p.x}" y="${h - 6}" fill="#667085" font-family="DM Mono" font-size="10" text-anchor="middle">${p.date}</text>
   `).join('');
 
   box.innerHTML = `
     <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible">
-      <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3"/>
-      <polyline fill="none" stroke="#e8d5b0" stroke-width="2.5" points="${polylinePts}"/>
+      <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="rgba(15,23,42,0.1)" stroke-dasharray="3 3"/>
+      <polyline fill="none" stroke="#3B5BFD" stroke-width="2.5" points="${polylinePts}"/>
       ${circlesHtml}
     </svg>
   `;
@@ -1764,15 +1866,15 @@ function renderStrengthChart() {
   const diff = +(latest.weight - first.weight).toFixed(1);
   statsRow.innerHTML = `
     <div class="card-dark-2 p-2.5">
-      <span class="font-mono-dm text-[10px] text-[#8a8885] block">MỨC TẠ HIỆN TẠI</span>
-      <span class="font-bebas text-2xl text-[#e8d5b0]">${latest.weight} KG × ${latest.reps}</span>
+      <span class="font-mono-dm text-[10px] text-[#667085] block">MỨC TẠ HIỆN TẠI</span>
+      <span class="font-bebas text-2xl text-[#3B5BFD]">${latest.weight} KG × ${latest.reps}</span>
     </div>
     <div class="card-dark-2 p-2.5">
-      <span class="font-mono-dm text-[10px] text-[#8a8885] block">ƯỚC TÍNH 1RM</span>
+      <span class="font-mono-dm text-[10px] text-[#667085] block">ƯỚC TÍNH 1RM</span>
       <span class="font-bebas text-2xl text-emerald-400">${latest.e1rm} KG</span>
     </div>
     <div class="card-dark-2 p-2.5">
-      <span class="font-mono-dm text-[10px] text-[#8a8885] block">TIẾN ĐỘ TỔNG</span>
+      <span class="font-mono-dm text-[10px] text-[#667085] block">TIẾN ĐỘ TỔNG</span>
       <span class="font-bebas text-2xl ${diff >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${diff >= 0 ? '+' : ''}${diff} KG (${hist.length} buổi)</span>
     </div>
   `;
@@ -1782,7 +1884,7 @@ function renderHealthChart() {
   const box = document.getElementById('healthChartBox');
   const list = appState.healthHistory || [];
   if (list.length === 0) {
-    box.innerHTML = `<p class="font-mono-dm text-xs text-[#8a8885]">Chưa có bản ghi sức khỏe.</p>`;
+    box.innerHTML = `<p class="font-mono-dm text-xs text-[#667085]">Chưa có bản ghi sức khỏe.</p>`;
     return;
   }
 
@@ -1795,15 +1897,15 @@ function renderHealthChart() {
 
   const lineSleep = ptsSleep.map(p => `${p.x},${p.y}`).join(' ');
   const nodesHtml = ptsSleep.map(p => `
-    <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#4ade80" stroke="#0e0e0f" stroke-width="2"/>
-    <text x="${p.x}" y="${p.y - 9}" fill="#4ade80" font-family="DM Mono" font-size="10" text-anchor="middle">Ngủ ${p.val}bpm (Đỉnh ${p.peak})</text>
-    <text x="${p.x}" y="${h - 5}" fill="#8a8885" font-family="DM Mono" font-size="10" text-anchor="middle">${p.date}</text>
+    <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#16A34A" stroke="#F4F6FB" stroke-width="2"/>
+    <text x="${p.x}" y="${p.y - 9}" fill="#16A34A" font-family="DM Mono" font-size="10" text-anchor="middle">Ngủ ${p.val}bpm (Đỉnh ${p.peak})</text>
+    <text x="${p.x}" y="${h - 5}" fill="#667085" font-family="DM Mono" font-size="10" text-anchor="middle">${p.date}</text>
   `).join('');
 
   box.innerHTML = `
     <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible">
-      <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3"/>
-      <polyline fill="none" stroke="#4ade80" stroke-width="2.5" points="${lineSleep}"/>
+      <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="rgba(15,23,42,0.1)" stroke-dasharray="3 3"/>
+      <polyline fill="none" stroke="#16A34A" stroke-width="2.5" points="${lineSleep}"/>
       ${nodesHtml}
     </svg>
   `;
@@ -1887,7 +1989,7 @@ function startCountdown(seconds, label, isRedInterval = false) {
 
   disp.className = isRedInterval 
     ? "font-bebas text-3xl text-rose-400 leading-none w-16 text-center pulse-red rounded shrink-0"
-    : "font-bebas text-3xl text-[#e8d5b0] leading-none w-16 text-center shrink-0";
+    : "font-bebas text-3xl text-[#3B5BFD] leading-none w-16 text-center shrink-0";
 
   disp.textContent = formatSec(remaining);
 
@@ -1940,16 +2042,16 @@ function logCompletedWorkout(dayId) {
 function renderLogs() {
   const container = document.getElementById('historyLogList');
   if (!appState.logs || appState.logs.length === 0) {
-    container.innerHTML = `<p class="text-xs font-mono-dm text-[#8a8885] py-4 text-center">Chưa có bản ghi nào.</p>`;
+    container.innerHTML = `<p class="text-xs font-mono-dm text-[#667085] py-4 text-center">Chưa có bản ghi nào.</p>`;
     return;
   }
   container.innerHTML = appState.logs.map(l => `
     <div class="card-dark-2 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
       <div>
-        <span class="font-mono-dm text-xs text-[#e8d5b0] font-medium">${l.type}</span>
-        <p class="text-xs text-[#8a8885]">${l.detail}</p>
+        <span class="font-mono-dm text-xs text-[#3B5BFD] font-medium">${l.type}</span>
+        <p class="text-xs text-[#667085]">${l.detail}</p>
       </div>
-      <span class="font-mono-dm text-[10px] text-[#8a8885] shrink-0">${l.date}</span>
+      <span class="font-mono-dm text-[10px] text-[#667085] shrink-0">${l.date}</span>
     </div>
   `).join('');
 }
@@ -1963,10 +2065,10 @@ function clearAllHistory() {
 
 function selectTreadmillPreset(key, btnEl) {
   document.querySelectorAll('.tm-preset-btn').forEach(b => {
-    b.className = "tm-preset-btn px-2.5 py-1.5 rounded text-[11px] font-mono-dm bg-white/5 text-[#8a8885] hover:text-white transition";
+    b.className = "tm-preset-btn px-2.5 py-1.5 rounded text-[11px] font-mono-dm bg-white/5 text-[#667085] hover:text-white transition";
   });
   if (btnEl) {
-    btnEl.className = "tm-preset-btn px-2.5 py-1.5 rounded text-[11px] font-mono-dm bg-[#e8d5b0] text-[#0e0e0f] font-medium transition";
+    btnEl.className = "tm-preset-btn px-2.5 py-1.5 rounded text-[11px] font-mono-dm bg-[#3B5BFD] text-on-accent font-medium transition";
   }
 
   const preset = TREADMILL_PRESETS[key];
@@ -1974,23 +2076,23 @@ function selectTreadmillPreset(key, btnEl) {
 
   const rowsHtml = preset.rows.map(r => `
     <tr class="border-b border-white/5 hover:bg-white/[0.02]">
-      <td class="py-2.5 px-2.5 font-medium text-[#f0ede8]">${r.segment}</td>
-      <td class="py-2.5 px-2.5 font-mono-dm text-[#e8d5b0] font-bold">${r.incline}</td>
-      <td class="py-2.5 px-2.5 font-mono-dm text-emerald-400 font-bold">${r.speed}</td>
-      <td class="py-2.5 px-2.5 font-mono-dm text-sky-300">${r.bike}</td>
-      <td class="py-2.5 px-2.5 font-mono-dm text-rose-300">${r.hr}</td>
-      <td class="py-2.5 px-2.5 text-[#8a8885] text-xs">${r.cue}</td>
+      <td class="py-2.5 px-2.5 font-medium text-[#0F172A]">${r.segment}</td>
+      <td data-l="Nút Incline" class="py-2.5 px-2.5 font-mono-dm text-[#3B5BFD] font-bold">${r.incline}</td>
+      <td data-l="Tốc độ" class="py-2.5 px-2.5 font-mono-dm text-emerald-400 font-bold">${r.speed}</td>
+      <td data-l="Xe đạp" class="py-2.5 px-2.5 font-mono-dm text-sky-300">${r.bike}</td>
+      <td data-l="Watch 7 HR" class="py-2.5 px-2.5 font-mono-dm text-rose-300">${r.hr}</td>
+      <td data-l="Hướng dẫn" class="py-2.5 px-2.5 text-[#667085] text-xs">${r.cue}</td>
     </tr>
   `).join('');
 
   container.innerHTML = `
     <div class="card-dark-2 p-3.5 animate-fade">
-      <h4 class="font-bebas text-xl text-[#e8d5b0] tracking-wide">${preset.title}</h4>
-      <p class="text-xs text-[#8a8885] mb-3">${preset.subtitle}</p>
+      <h4 class="font-bebas text-xl text-[#3B5BFD] tracking-wide">${preset.title}</h4>
+      <p class="text-xs text-[#667085] mb-3">${preset.subtitle}</p>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
           <thead>
-            <tr class="border-b border-white/10 font-mono-dm text-[10px] uppercase text-[#8a8885]">
+            <tr class="border-b border-white/10 font-mono-dm text-[10px] uppercase text-[#667085]">
               <th class="py-2 px-2.5">Giai Đoạn</th>
               <th class="py-2 px-2.5">Nút Incline</th>
               <th class="py-2 px-2.5">Tốc Độ Máy</th>
@@ -2029,12 +2131,12 @@ function setVo2Protocol(workSeconds) {
   const b3 = document.getElementById('proto4x3Btn');
   const b4 = document.getElementById('proto4x4Btn');
   if (workSeconds === 180) {
-    b3.className = "px-2.5 py-1.5 rounded text-xs font-mono-dm bg-[#e8d5b0] text-[#0e0e0f] font-medium";
-    b4.className = "px-2.5 py-1.5 rounded text-xs font-mono-dm text-[#8a8885] hover:text-white";
+    b3.className = "px-2.5 py-1.5 rounded text-xs font-mono-dm bg-[#3B5BFD] text-on-accent font-medium";
+    b4.className = "px-2.5 py-1.5 rounded text-xs font-mono-dm text-[#667085] hover:text-white";
     document.getElementById('vo2PhaseLabel').textContent = "Chế độ: 3 Phút Nặng : 3 Phút Nghỉ (Bước đệm)";
   } else {
-    b4.className = "px-2.5 py-1.5 rounded text-xs font-mono-dm bg-[#e8d5b0] text-[#0e0e0f] font-medium";
-    b3.className = "px-2.5 py-1.5 rounded text-xs font-mono-dm text-[#8a8885] hover:text-white";
+    b4.className = "px-2.5 py-1.5 rounded text-xs font-mono-dm bg-[#3B5BFD] text-on-accent font-medium";
+    b3.className = "px-2.5 py-1.5 rounded text-xs font-mono-dm text-[#667085] hover:text-white";
     document.getElementById('vo2PhaseLabel').textContent = "Chế độ: 4 Phút Nặng : 3 Phút Nghỉ (Chuẩn Na Uy)";
   }
   updateVo2CoachUI();
@@ -2102,7 +2204,7 @@ function updateVo2CoachUI() {
   const minTitle = document.getElementById('vo2CurrentMinuteTitle');
 
   [1, 2, 3, 4].forEach(n => {
-    document.getElementById('minBox' + n).className = "p-2 rounded bg-[#0e0e0f] border border-white/10 opacity-50";
+    document.getElementById('minBox' + n).className = "p-2 rounded bg-[#F4F6FB] border border-white/10 opacity-50";
   });
 
   if (!vo2State.isWorkPhase) {
